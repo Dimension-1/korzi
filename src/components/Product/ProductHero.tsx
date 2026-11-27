@@ -167,15 +167,35 @@ function MobileWhyKorzi() {
 }
 
 // Shared timer seed – computed once per page load so both components stay in sync
+// Korzi Care rows (mobile buy box)
+const KORZI_CARE_ITEMS = [
+  {
+    title: 'Crash damage covered',
+    text: 'Damaged parts replaced free for 14 days',
+    icon: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  },
+  {
+    title: 'Faulty when it arrives?',
+    text: 'We send you a new car',
+    icon: (
+      <>
+        <path d="M3 7l9-4 9 4v10l-9 4-9-4z" />
+        <path d="M3 7l9 4 9-4M12 11v10" />
+      </>
+    ),
+  },
+  {
+    title: 'Help from real people',
+    text: 'On WhatsApp, Monday to Friday, 10am to 6pm',
+    icon: <path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z" />,
+  },
+];
+
 const TIMER_SEED = { m: 59, s: Math.floor(Math.random() * 60) };
-// Random units left between 5 and 11 – computed once per page load
-const UNITS_LEFT = Math.floor(Math.random() * 7) + 5; // 5–11 inclusive
 
 // ─── Mobile: Pricing Section ──────────────────────────────────────────────────
 function MobilePricingSection({
   price,
-  compareAtPrice,
-  totalUnits = 50,
   onBuyNow,
   isAddingToCart,
   buyNowRef,
@@ -188,108 +208,66 @@ function MobilePricingSection({
   buyNowRef: React.RefObject<HTMLDivElement>;
 }) {
   const emiAmount = 215;
-  const unitsLeft = UNITS_LEFT;
 
   return (
     <div className="lg:hidden w-full mt-3 space-y-2" style={{backgroundColor:"#0F0F0F", padding:16}}>
 
-      {/* ── Block 1: Badge + Price + EMI ───────────────────────── */}
-      <div className="p-4 space-y-3" style={{ background: '#000000' }}>
-
-        {/* Badge — fire emoji + orange text, dashed border */}
-        <div
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm"
-          style={{ border: '1px solid #FF6E55', backgroundColor:'#2E1B1B' }}
-        >
-          <span className="text-base leading-none">🔥</span>
-          <span
-            className="text-[#D8200E] text-[11px] font-semibold tracking-wide"
-            style={{ fontFamily: 'DM Sans' }}
-          >
-            Launch Offers–Ends tonight
-          </span>
-        </div>
-
-        {/* Price row */}
-        <div className="flex items-baseline gap-3">
-          <span
-            className="text-white leading-none"
-            style={{ fontFamily: 'Bebas Neue', fontSize: '52px' }}
-          >
-            ₹{price.toLocaleString('en-IN')}
-          </span>
-          {compareAtPrice && compareAtPrice > price && (
-            <div className="flex flex-col gap-0.5">
-              <span className="text-white text-sm line-through" style={{ fontFamily: 'DM Sans' }}>
-                ₹{compareAtPrice.toLocaleString('en-IN')}
-              </span>
-              <span
-                className="text-[#02FF00] text-xs font-bold px-2 py-0.5"
-                style={{ fontFamily: 'DM Sans', background: 'rgba(2,255,0,0.12)' }}
-              >
-                Save ₹{(compareAtPrice - price).toLocaleString('en-IN')}
-              </span>
+      {/* ── Korzi Care (replaces price + scarcity blocks on mobile) ── */}
+      <section
+        aria-label="Korzi Care"
+        className="overflow-hidden"
+        style={{ borderRadius: 20, background: '#151515', border: '1px solid #2A2A2A', marginBottom: 16, fontFamily: "'DM Sans', sans-serif" }}
+      >
+        <div style={{ height: 4, background: '#02FF00' }} />
+        <div className="flex flex-col" style={{ padding: '18px 16px 6px', gap: 12 }}>
+          <div className="flex items-center" style={{ gap: 12 }}>
+            <div
+              className="flex items-center justify-center flex-none"
+              style={{ width: 52, height: 52, borderRadius: 14, background: '#02FF00' }}
+            >
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#101010" strokeWidth="2.4" aria-hidden="true">
+                <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />
+                <path d="M8.5 12l2.5 2.5 4.5-5" />
+              </svg>
             </div>
-          )}
-        </div>
-
-        {/* EMI block — green left border, dark bg */}
-        <div
-          className="flex items-center justify-between p-3"
-          style={{
-            background: 'linear-gradient(135deg, #0d2818 0%, #071a0f 100%)',
-            border: '1px solid rgba(2,255,0,0.2)',
-          }}
-        >
-          <div className="flex flex-col gap-0.5">
-            <span
-              className="text-[#02FF00] leading-none"
-              style={{ fontFamily: 'Bebas Neue', fontSize: '22px', letterSpacing: '0.04em' }}
-            >
-              ₹{emiAmount}/MO
-            </span>
-            <span className="text-[#F5F5F5] text-[10px]" style={{ fontFamily: 'DM Sans' }}>
-              EMI available on all major cards
-            </span>
+            <div className="flex flex-col" style={{ gap: 4 }}>
+              <div className="flex items-center flex-wrap" style={{ gap: 8 }}>
+                <span style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 40, lineHeight: 0.9, letterSpacing: 0.5, color: '#FFFFFF' }}>
+                  KORZI <span style={{ color: '#02FF00' }}>CARE</span>
+                </span>
+                <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1, color: '#101010', background: '#02FF00', borderRadius: 6, padding: '3px 7px' }}>
+                  FREE
+                </span>
+              </div>
+              <div style={{ fontSize: 14, color: '#C8C8C8' }}>Included with every K-01</div>
+            </div>
           </div>
+          <div style={{ fontSize: 17, fontWeight: 700, lineHeight: 1.3, color: '#FFFFFF' }}>Crashed it? We've got you.</div>
         </div>
 
-        {/* Footer note */}
-        <p className="text-white text-[10px]" style={{ fontFamily: 'DM Sans'  }}>
-        Launch Pricing . While Stock last . MRP inclusive all taxes
-        </p>
-      </div>
-
-      {/* ── Block 2: Scarcity ───────────────────────────────────── */}
-      <div className="border border-[#02FF00]/25 px-4 py-3 space-y-2" style={{ background: '#000000', marginBottom:'16px' }}>
-        {/* Row: dot + label + count */}
-        <div className="flex items-center justify-between" >
-          <div className="flex items-center gap-2" >
-            <span className="w-2 h-2 rounded-full bg-orange-500 flex-shrink-0" />
-            <span
-              className="text-orange-500 text-xs font-semibold"
-              style={{ fontFamily: 'DM Sans' }}
+        <div className="flex flex-col" style={{ padding: '4px 16px 8px' }}>
+          {KORZI_CARE_ITEMS.map((item, i) => (
+            <div
+              key={item.title}
+              className="flex items-center"
+              style={{ gap: 12, padding: '12px 0', borderBottom: i < KORZI_CARE_ITEMS.length - 1 ? '1px solid #262626' : 'none' }}
             >
-              Built in small batches
-            </span>
-          </div>
-          <span style={{ fontFamily: 'DM Sans' }}>
-            <span className="text-[#02FF00] text-xs font-bold">{unitsLeft}</span>
-            <span className="text-white text-[10px]"> / {totalUnits} </span>
-            <span className="text-white text-[10px] font-semibold tracking-wider">UNITS LEFT</span>
-          </span>
+              <div
+                className="flex items-center justify-center flex-none"
+                style={{ width: 44, height: 44, borderRadius: 12, background: '#0F2A0F' }}
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#02FF00" strokeWidth="2.2" aria-hidden="true">
+                  {item.icon}
+                </svg>
+              </div>
+              <div className="flex flex-col" style={{ gap: 2 }}>
+                <span style={{ fontSize: 15, fontWeight: 700, color: '#FFFFFF' }}>{item.title}</span>
+                <span style={{ fontSize: 14, color: '#C8C8C8', lineHeight: 1.35 }}>{item.text}</span>
+              </div>
+            </div>
+          ))}
         </div>
-        {/* Progress bar: orange fill, zinc track */}
-        <div className="h-1.5 w-full rounded-full overflow-hidden" style={{ background: '#3a3a3a' }}>
-          <div
-            className="h-full rounded-full bg-orange-500"
-            style={{ width: `${(unitsLeft / totalUnits) * 100}%` }}
-          />
-        </div>
-        <p className="text-white text-[10px]" style={{ fontFamily: 'DM Sans' }}>
-          Next batch ships in 3–4 weeks. Order now to avoid waiting.
-        </p>
-      </div>
+      </section>
 
       {/* ── Block 3: CTA buttons (ref here for IntersectionObserver) ── */}
       <div ref={buyNowRef} className="space-y-2 pb-2">

@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 // Korzi Support Widget (v4): screen-based FAQ (Home -> Category -> Answer)
 // with a WhatsApp CTA. All copy lives in FAQ below.
 const FAQ = {
-  phone: '+91 76250 69477',
+  phone: '+91 7625 069 477',
   greeting: '',
   teaser: 'Hi I am Yogi, How can i help?',
   avatar: '/assets/yogi.jpg',
@@ -28,8 +28,8 @@ const FAQ = {
       label: 'Warranty & support',
       icon: '<path d="M12 3.5L19 6.5V11.2C19 15.4 16.1 18.9 12 20.5C7.9 18.9 5 15.4 5 11.2V6.5L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 11.8L11.2 13.8L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
       questions: [
-        { q: "Is my Apex Drive backed by service support?", a: "Yes — every Apex Drive K-01 is backed by Korzi Care, covering manufacturing defects and normal wear for 6 months from purchase. This includes motor & drivetrain issues, electronic component failures, and structural defects, with local service support across India.<br><br>Reach us: support@korzi.toys (12–24 hr response) · call <strong>+91 76250 69477</strong> · Workshop: JP Nagar, Bangalore · Real humans, 10am–6pm, Mon–Fri." },
-        { q: "Are spare parts available separately?", a: "Yes — spare parts are available for all components of the Apex Drive K-01. Reach out via call (+91 76250 69477) or support@korzi.toys to order what you need." },
+        { q: "Is my Apex Drive backed by service support?", a: "Yes — every Apex Drive K-01 is backed by Korzi Care, covering manufacturing defects and normal wear for 6 months from purchase. This includes motor & drivetrain issues, electronic component failures, and structural defects, with local service support across India.<br><br>Reach us: support@korzi.toys (12–24 hr response) · call <strong>+91 7625 069 477</strong> · Workshop: JP Nagar, Bangalore · Real humans, 10am–6pm, Mon–Fri." },
+        { q: "Are spare parts available separately?", a: "Yes — spare parts are available for all components of the Apex Drive K-01. Reach out via call (+91 7625 069 477) or support@korzi.toys to order what you need." },
       ],
     },
     {

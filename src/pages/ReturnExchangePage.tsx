@@ -170,7 +170,7 @@ export default function ReturnExchangePage() {
             <div className="space-y-4 text-white" style={{ fontFamily: 'DM Sans', fontSize: '14px', lineHeight: '1.8' }}>
               <p>For any questions or help with your return/exchange request:</p>
               <p className="mt-4">Email: support@korzi.toys</p>
-              <p>WhatsApp: +91 9844228731</p>
+              <p>WhatsApp: +91 7625 069 477</p>
               <p className="mt-2"><strong>Address:</strong><br />
               NOVAMENTUM VENTURES PRIVATE LIMITED<br />
               3rd Floor, 293, 15th Cross Rd,<br />

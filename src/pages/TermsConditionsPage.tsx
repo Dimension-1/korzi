@@ -217,7 +217,7 @@ export default function TermsConditionsPage() {
               <p>In compliance with IT Act, 2000:</p>
               <p className="mt-4"><strong>Grievance Officer:</strong> Chander Kant Sharma</p>
               <p>Email: support@korzi.toys</p>
-              <p>Phone: +91 9844228731</p>
+              <p>Phone: +91 7625 069 477</p>
               <p className="mt-2"><strong>Address:</strong><br />
               NOVAMENTUM VENTURES PRIVATE LIMITED<br />
               3rd Floor, 293, 15th Cross Rd,<br />

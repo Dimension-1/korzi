@@ -322,7 +322,7 @@ export default function PrivacyPolicyPage() {
             <div className="space-y-4 text-white" style={{ fontFamily: 'DM Sans', fontSize: '14px', lineHeight: '1.8' }}>
               <p>In compliance with the Information Technology Act, 2000:</p>
               <p className="mt-4"><strong>Grievance Officer:</strong> Chander Kant Sharma</p>
-              <p>Phone: +91 9844228731</p>
+              <p>Phone: +91 7625 069 477</p>
               <p>Email: support@korzi.toys</p>
               <p className="mt-2"><strong>Address:</strong></p>
               <p>NOVAMENTUM VENTURES PRIVATE LIMITED<br />

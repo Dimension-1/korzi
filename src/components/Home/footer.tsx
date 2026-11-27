@@ -153,7 +153,7 @@ export default function Footer() {
           <div className="p-12 border-l border-[#02FF00]" style={{ borderLeftWidth: '0.5px' }}>
           <h3 className="text-white uppercase mb-6" style={{ fontFamily: 'Bebas Neue', fontSize: '40px', lineHeight: '48px' }}>CONTACT</h3>
             <div className="space-y-3 text-white">
-              <p>+91 9844228731</p>
+              <p>+91 7625 069 477</p>
               <p>Team@korzi.toys</p>
               <p className="text-sm">JP Nagar, Bangalore, India</p>
             </div>
@@ -218,7 +218,7 @@ export default function Footer() {
           <div className="p-6 border-t border-gray-600">
             <h3 className="text-white uppercase mb-4" style={{ fontFamily: 'Bebas Neue', fontSize: '28px', lineHeight: '32px' }}>CONTACT</h3>
             <div className="space-y-2 text-sm text-white">
-              <p>+91 9844228731</p>
+              <p>+91 7625 069 477</p>
               <p>Team@korzi.toys</p>
               <p>JP Nagar, Bangalore, India</p>
             </div>
